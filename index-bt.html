@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>J's Budget Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-bt.css">
+</head>
+<body>
+    <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
+    
+    <div class="container glass">
+        <h1>J's Budget Tracker</h1>
+        <div class="balance-goal-row">
+            <div class="balance-ring-wrap">
+                <svg class="balance-ring" width="160" height="160">
+                    <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+                    <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="70"></circle>
+                </svg>
+                <div class="balance-ring-center">
+                    <div class="balance-label">Balance</div>
+                    <div class="balance-value" id="balance">₦0.00</div>
+                </div>
+            </div>
+            <div class="goal-section">
+                <div class="goal-label">Savings Goal</div>
+                <div class="goal-input-row">
+                    <input type="number" id="GoalInput" placeholder="Enter goal amount (₦)" min="1">
+                    <button type="button" onclick="setGoal()">Set</button>
+                </div>
+                <div class="goal-progress-bar-bg">
+                    <div class="goal-progress-bar" id="goalfill"></div>
+                </div>
+                <p id="goalprogress"></p>
+            </div>
+        </div>
+        <form id="transaction-form" autocomplete="off">
+            <input type="text" id="desc" placeholder="Description" required>
+            <input type="number" id="amount" placeholder="Amount" min="0.01" step="0.01" required>
+            <select id="category">
+                <option value="Food"> Food</option>
+                <option value="Salary">Salary</option>
+                <option value="Savings"> Savings</option>
+                <option value="Miscellaneous"> Miscellaneous</option>
+                <option value="Others"> Others</option>
+            </select>
+            <select id="type">
+                <option value="income">Income</option>
+                <option value="expense">Expense</option>
+            </select>
+            <select id="currency">
+                <option value="NGN">₦</option>
+                <option value="USD">$</option>
+            </select>
+            <button type="submit" id="add-btn">Add</button>
+        </form>
+        <div class="search-filter-section">
+            <input type="text" id="search" placeholder="Search transactions...">
+            <select id="filtercategory">
+                <option value="All">All</option>
+                <option value="Food">Food</option>
+                <option value="Salary">Salary</option>
+                <option value="Savings">Savings</option>
+                <option value="Miscellaneous">Miscellaneous</option>
+                <option value="Others">Others</option>
+            </select>
+        </div>
+        <div class="transactions-section">
+            <h2>Transactions</h2>
+            <ul id="transaction-timeline"></ul>
+        </div>
+        <div class="summary">
+  <div>Income: <span id="summary-income">₦0</span></div>
+  <div>Expenses: <span id="summary-expense">₦0</span></div>
+  <div>Balance: <span id="summary-balance">₦0</span></div>
+</div>
+
+    </div>
+    <script src="script-bt.js"></script>
+</body>
+</html>

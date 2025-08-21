@@ -1,0 +1,345 @@
+/* Global styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e036b, #693401e0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  transition: background 0.3s ease;
+}
+
+/* Dark mode */
+body.dark {
+  background: linear-gradient(135deg, #0e0146, #000000);
+  color: #f5f5f5;
+}
+
+/* Dark mode toggle */
+.dark-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 20px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.dark-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* Glassmorphism container */
+.container.glass {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 100%;
+  max-width: 950px;
+  color: inherit;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* Title */
+.container h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* Balance and goal container */
+.balance-goal-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+/* Balance ring */
+.balance-ring-wrap {
+  flex: 0 0 200px;
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  position: relative;
+  width: 160px;
+  height: 160px;
+}
+
+.balance-ring {
+  transform: rotate(-90deg);
+}
+
+.ring-bg {
+  fill: none;
+  stroke: #dfe6e9;
+  stroke-width: 12;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #0984e3;
+  stroke-width: 12;
+  stroke-dasharray: 440;
+  stroke-dashoffset: 440;
+  transition: stroke-dashoffset 0.5s ease;
+}
+
+.balance-ring-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.balance-label {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.balance-value {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+/* Goal section */
+.goal-section {
+  flex: 1;
+  min-width: 250px;
+  max-width: 500px;
+}
+
+.goal-label {
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+.goal-input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.goal-input-row input {
+  flex: 1;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.goal-input-row button {
+  padding: 6px 12px;
+  background: #0984e3;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+.goal-input-row button:hover {
+  background: #74b9ff;
+}
+
+/* Goal progress bar */
+.goal-progress-bar-bg {
+  width: 100%;
+  height: 14px;
+  background: #dfe6e9;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 10px;
+  position: relative;
+}
+
+/* Modern animated bar */
+.goal-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0984e3, #74b9ff, #00cec9);
+  background-size: 200% 100%;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+  animation: gradientMove 3s infinite linear;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* Progress text */
+#goalprogress {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #0984e3;
+  text-align: center;
+}
+
+/* Form styles */
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+form input, form select, form button {
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+form button {
+  background: #0984e3;
+  border: none;
+  color: white;
+  cursor: pointer;
+}
+form button:hover {
+  background: #74b9ff;
+}
+
+/* Search & filter */
+.search-filter-section {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.search-filter-section input, 
+.search-filter-section select {
+  flex: 1;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+/* Transactions */
+.transactions-section h2 {
+  margin-bottom: 10px;
+}
+
+#transaction-timeline {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* Transaction card */
+.transaction {
+  padding: 12px 15px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  animation: fadeInUp 0.4s ease;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.transaction:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.transaction.income { border-left: 5px solid #00b894; }
+.transaction.expense { border-left: 5px solid #d63031; }
+
+/* Left side (desc + category + date) */
+.trans-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trans-desc {
+  font-weight: bold;
+}
+
+.trans-category {
+  display: inline-block;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #0984e3;
+  color: white;
+  width: fit-content;
+}
+
+.trans-date {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* Right side (amount + delete) */
+.trans-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.trans-amount {
+  font-weight: bold;
+}
+
+.trans-delete {
+  background: #d63031;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  font-size: 14px;
+}
+.trans-delete:hover {
+  background: #ff4d4d;
+}
+
+/* Summary row */
+.summary {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  font-weight: bold;
+}
+.summary div {
+  text-align: center;
+}
+.dark-toggle { z-index: 1000; }
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+  .balance-goal-row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .goal-section {
+    text-align: center;
+    width: 100%;
+  }
+
+  .summary {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
