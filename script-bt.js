@@ -1,7 +1,7 @@
 
 
 // ---- Persistence key ----
-const STORAGE_KEY = 'bt_state_v2';
+const STORAGE_KEY = 'budget-tracker-state-v1';
 
 // ---- State ----
 let state = {
@@ -286,10 +286,7 @@ function wireEvents() {
       updateBalanceAndRing();
       updateGoalUI();
     });
-  
-
-  }
-
+    }
   // dark mode toggle (persist)
   if (darkToggle) {
     darkToggle.addEventListener('click', () => {
@@ -324,5 +321,7 @@ function init() {
   updateBalanceAndRing();
   updateGoalUI();
 }
+// ---- Run ----
 
 init();
+
