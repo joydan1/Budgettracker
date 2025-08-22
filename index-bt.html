@@ -1,81 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>J's Budget Tracker</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style-bt.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>J's Budget Tracker</title>
+  <link rel="stylesheet" href="style-bt.css" />
 </head>
 <body>
-    <button class="dark-toggle" onclick="toggleDarkMode()">🌙</button>
-    
-    <div class="container glass">
-        <h1>J's Budget Tracker</h1>
-        <div class="balance-goal-row">
-            <div class="balance-ring-wrap">
-                <svg class="balance-ring" width="160" height="160">
-                    <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
-                    <circle class="ring-progress" id="ring-progress" cx="80" cy="80" r="70"></circle>
-                </svg>
-                <div class="balance-ring-center">
-                    <div class="balance-label">Balance</div>
-                    <div class="balance-value" id="balance">₦0.00</div>
-                </div>
-            </div>
-            <div class="goal-section">
-                <div class="goal-label">Savings Goal</div>
-                <div class="goal-input-row">
-                    <input type="number" id="GoalInput" placeholder="Enter goal amount (₦)" min="1">
-                    <button type="button" onclick="setGoal()">Set</button>
-                </div>
-                <div class="goal-progress-bar-bg">
-                    <div class="goal-progress-bar" id="goalfill"></div>
-                </div>
-                <p id="goalprogress"></p>
-            </div>
-        </div>
-        <form id="transaction-form" autocomplete="off">
-            <input type="text" id="desc" placeholder="Description" required>
-            <input type="number" id="amount" placeholder="Amount" min="0.01" step="0.01" required>
-            <select id="category">
-                <option value="Food"> Food</option>
-                <option value="Salary">Salary</option>
-                <option value="Savings"> Savings</option>
-                <option value="Miscellaneous"> Miscellaneous</option>
-                <option value="Others"> Others</option>
-            </select>
-            <select id="type">
-                <option value="income">Income</option>
-                <option value="expense">Expense</option>
-            </select>
-            <select id="currency">
-                <option value="NGN">₦</option>
-                <option value="USD">$</option>
-            </select>
-            <button type="submit" id="add-btn">Add</button>
-        </form>
-        <div class="search-filter-section">
-            <input type="text" id="search" placeholder="Search transactions...">
-            <select id="filtercategory">
-                <option value="All">All</option>
-                <option value="Food">Food</option>
-                <option value="Salary">Salary</option>
-                <option value="Savings">Savings</option>
-                <option value="Miscellaneous">Miscellaneous</option>
-                <option value="Others">Others</option>
-            </select>
-        </div>
-        <div class="transactions-section">
-            <h2>Transactions</h2>
-            <ul id="transaction-timeline"></ul>
-        </div>
-        <div class="summary">
-  <div>Income: <span id="summary-income">₦0</span></div>
-  <div>Expenses: <span id="summary-expense">₦0</span></div>
-  <div>Balance: <span id="summary-balance">₦0</span></div>
-</div>
+  <button id="dark-toggle" class="dark-toggle" aria-label="Toggle dark mode">🌙</button>
 
+  <div class="container glass">
+    <h1>J's Budget Tracker</h1>
+
+    <!-- Balance + Goal -->
+    <div class="balance-goal-row">
+      <div class="balance-ring-wrap" id="balance-section" aria-hidden="false">
+        <svg class="balance-ring" width="160" height="160" viewBox="0 0 160 160" role="img" aria-label="Balance ring">
+          <circle id="ring-bg" cx="80" cy="80" r="70"></circle>
+          <circle id="ring-progress" class="ring-progress" cx="80" cy="80" r="70"></circle>
+        </svg>
+        <div class="balance-ring-center">
+          <div class="balance-label">Balance</div>
+          <div class="balance-value" id="balance">₦0.00</div>
+        </div>
+      </div>
+
+      <div class="goal-section" id="goal-section">
+        <div class="goal-label">Savings Goal</div>
+        <div class="goal-input-row">
+          <input id="GoalInput" type="number" min="1" placeholder="Enter goal amount (₦)">
+          <button id="set-goal-btn" type="button">Set</button>
+        </div>
+        <div class="goal-progress-bar-bg" id="goalbar">
+          <div id="goalfill" class="goal-progress-bar"></div>
+        </div>
+        <p id="goalprogress">₦0 of ₦0 saved (0%)</p>
+      </div>
     </div>
-    <script src="script-bt.js"></script>
+
+    <!-- Action buttons (Income first) -->
+    <div class="action-buttons">
+      <button id="show-income-form" class="btn btn-income">Income</button>
+      <button id="show-expense-form" class="btn btn-expense">Expense</button>
+    </div>
+
+    <!-- Income Form (visible by default) -->
+    <section id="income-form" class="transaction-form">
+      <h3>Add Income</h3>
+      <form id="form-income" autocomplete="off">
+        <input id="income-desc" type="text" placeholder="Description (e.g. Salary)" required>
+        <input id="income-amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+        <select id="income-category">
+          <option value="Salary">Salary</option>
+          <option value="Business">Business</option>
+          <option value="Gift">Gift</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="income-currency" aria-label="income currency">
+          <option value="NGN">₦ NGN</option>
+          <option value="USD">$ USD</option>
+        </select>
+        <div class="form-actions">
+          <button type="submit" class="income-submit btn btn-income">Save Income</button>
+          <button type="button" id="income-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Expense Form (hidden initially) -->
+    <section id="expense-form" class="transaction-form hidden">
+      <h3>Add Expense</h3>
+      <form id="form-expense" autocomplete="off">
+        <input id="expense-desc" type="text" placeholder="Description (e.g. Lunch)" required>
+        <input id="expense-amount" type="number" min="0.01" step="0.01" placeholder="Amount" required>
+        <select id="expense-category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Other">Other</option>
+        </select>
+        <select id="expense-currency" aria-label="expense currency">
+          <option value="NGN">₦ NGN</option>
+          <option value="USD">$ USD</option>
+        </select>
+        <div class="form-actions">
+          <button type="submit" class="expense-submit btn btn-expense">Save Expense</button>
+          <button type="button" id="expense-cancel" class="btn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Search / Filter / Currency (global) -->
+    <div class="search-filter-section" id="filters">
+      <input id="search" type="text" placeholder="Search transactions...">
+      <select id="filtercategory">
+        <option value="All">All</option>
+        <option value="Food">Food</option>
+        <option value="Salary">Salary</option>
+        <option value="Savings">Savings</option>
+        <option value="Miscellaneous">Miscellaneous</option>
+        <option value="Others">Others</option>
+      </select>
+      <select id="currency">
+        <option value="NGN">₦ NGN</option>
+        <option value="USD">$ USD</option>
+      </select>
+    </div>
+
+    <!-- Transactions -->
+    <div class="transactions-section">
+      <h2>Transactions</h2>
+      <ul id="transaction-timeline"></ul>
+      <div id="tx-empty" class="tx-empty">No transactions yet.</div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary">
+      <div>Income: <span id="summary-income">₦0</span></div>
+      <div>Expenses: <span id="summary-expense">₦0</span></div>
+      <div>Balance: <span id="summary-balance">₦0</span></div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script-bt.js"></script>
 </body>
 </html>
